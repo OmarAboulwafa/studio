@@ -17,6 +17,8 @@ type Message = {
   sender: 'user' | 'ai';
 };
 
+const WELCOME_MESSAGE = 'Hello! How can I help you today?';
+
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(true);
   const [isMinimized, setIsMinimized] = useState(true);
@@ -31,7 +33,7 @@ export function Chatbot() {
         setMessages([
           {
             id: 'welcome',
-            text: 'Hello! How can I help you today?',
+            text: WELCOME_MESSAGE,
             sender: 'ai',
           },
         ]);
@@ -89,23 +91,21 @@ export function Chatbot() {
     return null;
   }
 
-  if (isMinimized && isOpen) {
+  if (isMinimized) {
     return (
         <Button
           onClick={() => setIsMinimized(false)}
-          className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg z-50"
+          className="fixed bottom-4 right-4 rounded-full w-auto h-16 shadow-lg z-50 px-6"
         >
-          <MessageSquare className="h-8 w-8" />
+          <MessageSquare className="h-8 w-8 mr-4" />
+          <span className="text-base">{messages.length > 0 ? messages[0].text : 'AI Assistant'}</span>
         </Button>
     )
   }
 
   return (
     <Card className={cn(
-        "fixed bottom-4 right-4 z-50 shadow-lg w-[380px] h-[550px] flex flex-col transition-all duration-300",
-        {
-            "h-[60px] w-[250px]": isMinimized,
-        }
+        "fixed bottom-4 right-4 z-50 shadow-lg w-[380px] h-[550px] flex flex-col transition-all duration-300"
     )}>
         <CardHeader className="flex flex-row items-center justify-between p-3 bg-primary text-primary-foreground rounded-t-lg">
             <div className="flex items-center gap-2">
@@ -113,8 +113,8 @@ export function Chatbot() {
                 <CardTitle className="text-lg">AI Assistant</CardTitle>
             </div>
             <div className="flex gap-1">
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsMinimized(!isMinimized)}>
-                    {isMinimized ? <ChevronsUp className="h-4 w-4" /> : <Minus className="h-4 w-4" />}
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsMinimized(true)}>
+                    <Minus className="h-4 w-4" />
                 </Button>
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsOpen(false)}>
                     <X className="h-4 w-4" />
@@ -189,5 +189,3 @@ export function Chatbot() {
     </Card>
   );
 }
-
-    
