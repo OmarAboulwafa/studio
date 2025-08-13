@@ -109,7 +109,10 @@ export function Chatbot() {
     if (!welcomeMessageDismissed) {
       return (
         <Button
-          onClick={() => setWelcomeMessageDismissed(true)}
+          onClick={() => {
+            setWelcomeMessageDismissed(true);
+            setIsMinimized(false);
+          }}
           className="fixed bottom-4 right-4 rounded-full w-auto h-16 shadow-lg z-50 px-6"
         >
           <MessageSquare className="h-8 w-8 mr-4" />
