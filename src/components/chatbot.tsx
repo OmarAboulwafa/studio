@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -17,8 +18,8 @@ type Message = {
 };
 
 export function Chatbot() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
+  const [isMinimized, setIsMinimized] = useState(true);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -27,7 +28,6 @@ export function Chatbot() {
   useEffect(() => {
     // Show welcome message after a short delay
     const timer = setTimeout(() => {
-        setIsOpen(true);
         setMessages([
           {
             id: 'welcome',
@@ -189,3 +189,5 @@ export function Chatbot() {
     </Card>
   );
 }
+
+    
