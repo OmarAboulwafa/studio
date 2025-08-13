@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
-import { Bot, Minus, MessageSquare, Send, X } from 'lucide-react';
+import { Bot, Minus, MessageSquare, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -27,6 +27,7 @@ export function Chatbot() {
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [welcomeMessage, setWelcomeMessage] = useState('');
+  const [welcomeMessageDismissed, setWelcomeMessageDismissed] = useState(false);
 
   useEffect(() => {
     // Show welcome message after a short delay
@@ -105,15 +106,25 @@ export function Chatbot() {
   }
 
   if (isMinimized) {
+    if (!welcomeMessageDismissed) {
+      return (
+        <Button
+          onClick={() => setWelcomeMessageDismissed(true)}
+          className="fixed bottom-4 right-4 rounded-full w-auto h-16 shadow-lg z-50 px-6"
+        >
+          <MessageSquare className="h-8 w-8 mr-4" />
+          <span className="text-base">{welcomeMessage}</span>
+        </Button>
+      );
+    }
     return (
-      <Button
-        onClick={toggleMinimized}
-        className="fixed bottom-4 right-4 rounded-full w-auto h-16 shadow-lg z-50 px-6"
-      >
-        <MessageSquare className="h-8 w-8 mr-4" />
-        <span className="text-base">{welcomeMessage}</span>
-      </Button>
-    );
+        <Button
+          onClick={toggleMinimized}
+          className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg z-50"
+        >
+          <MessageSquare className="h-8 w-8" />
+        </Button>
+      )
   }
 
   return (
